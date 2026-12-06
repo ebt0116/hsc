@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.8",
-    "published":  "2026-12-06T08:54:11Z",
+    "version":  "1.0.9",
+    "published":  "2026-12-06T09:02:17Z",
     "files":  [
                   {
                       "name":  "replace_featured.py",
@@ -9,13 +9,13 @@
                   },
                   {
                       "name":  "pac.py",
-                      "size":  1309,
-                      "sha256":  "86f7608fbad518f1553687570db8c6fa0554b0ab83b2a65db38259628d825148"
+                      "size":  1366,
+                      "sha256":  "59ed045528b11f20a8ece0a843e0fba5814123a53cbb8286e78126674f5b3bb1"
                   },
                   {
                       "name":  "run.ps1",
-                      "size":  12111,
-                      "sha256":  "ad6a83a52045d10ead6b0359659e4992714a8c781d8058d27c7554bd05827f97"
+                      "size":  12168,
+                      "sha256":  "b273c063439d2529903deadb7700df1d0a06e36d9593b9b56360cd84e96911c1"
                   }
               ]
 }

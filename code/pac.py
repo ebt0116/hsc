@@ -25,3 +25,5 @@ def request(flow: http.HTTPFlow):
             and flow.request.port == (ctx.options.listen_port or 8080):
         flow.response = http.Response.make(200, _pac(), {"Content-Type": "application/x-ns-proxy-autoconfig",
                                                          "Cache-Control": "no-cache"})
+
+# 1.0.9：自動更新流程測試（無功能變更）
