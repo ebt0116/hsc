@@ -7,6 +7,9 @@
                                                                       "add_to_lists":  [
                                                                                            "PortalsTrendingPreFab"
                                                                                        ],
+                                                                      "base_to_top_lists":  [
+                                                                                           "PortalsAllServersStaticPreFab"
+                                                                                       ],
                                                                       "port":  19132,
                                                                       "motd":  "Welcome Home!",
                                                                       "description":  "",
