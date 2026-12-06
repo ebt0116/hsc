@@ -1,0 +1,21 @@
+{
+    "version":  "1.0.8",
+    "published":  "2026-12-06T08:54:11Z",
+    "files":  [
+                  {
+                      "name":  "replace_featured.py",
+                      "size":  12114,
+                      "sha256":  "a2953335aaf144463a644c5f5fcf82d191bb47c104c5b735d10aba73922f86b3"
+                  },
+                  {
+                      "name":  "pac.py",
+                      "size":  1309,
+                      "sha256":  "86f7608fbad518f1553687570db8c6fa0554b0ab83b2a65db38259628d825148"
+                  },
+                  {
+                      "name":  "run.ps1",
+                      "size":  12111,
+                      "sha256":  "ad6a83a52045d10ead6b0359659e4992714a8c781d8058d27c7554bd05827f97"
+                  }
+              ]
+}
