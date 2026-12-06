@@ -1,0 +1,21 @@
+{
+    "replacements":  {
+                         "36943f1b-5a71-494a-a812-44b5dc33e27a":  {
+                                                                      "name":  "家園休閒生存",
+                                                                      "host":  "sioritest.ddns.net",
+                                                                      "original_host":  "nethernet.playhive.com",
+                                                                      "add_to_lists":  [
+                                                                                           "PortalsTrendingPreFab"
+                                                                                       ],
+                                                                      "port":  19132,
+                                                                      "motd":  "Welcome Home!",
+                                                                      "description":  "",
+                                                                      "keep_activities":  true,
+                                                                      "images":  {
+                                                                                     "listing":  "images/home_listing.png",
+                                                                                     "background":  "images/home_background_sakura.png",
+                                                                                     "logo":  "images/home_logo.png"
+                                                                                 }
+                                                                  }
+                     }
+}
