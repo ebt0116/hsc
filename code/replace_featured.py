@@ -161,6 +161,13 @@ def patch_layout(data, reps):
             exps = pe.get("experiences") if isinstance(pe, dict) else None
             if isinstance(exps, list):
                 for base, rep in reps.items():
+                    # 範本（Hive）本身移到這些列表的最前面
+                    if o.get("id") in rep.get("base_to_top_lists", []):
+                        src = next((e for e in exps if isinstance(e, dict) and e.get("experienceId") == base), None)
+                        if src is not None and exps.index(src) != 0:
+                            exps.remove(src)
+                            exps.insert(0, src)
+                            n += 1
                     if o.get("id") not in rep.get("add_to_lists", ["PortalsTrendingPreFab"]):
                         continue
                     if any(isinstance(e, dict) and e.get("experienceId") == rep["fake_id"] for e in exps):

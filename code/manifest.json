@@ -1,11 +1,11 @@
 {
-    "version":  "1.0.9",
-    "published":  "2026-12-06T09:02:17Z",
+    "version":  "1.0.10",
+    "published":  "2026-12-06T11:01:04Z",
     "files":  [
                   {
                       "name":  "replace_featured.py",
-                      "size":  12114,
-                      "sha256":  "a2953335aaf144463a644c5f5fcf82d191bb47c104c5b735d10aba73922f86b3"
+                      "size":  12575,
+                      "sha256":  "21d3d0c1540d05c421903cfe103c9021dee4cb1e24693d06a767c299e3ebe21a"
                   },
                   {
                       "name":  "pac.py",
