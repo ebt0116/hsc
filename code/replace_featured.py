@@ -145,18 +145,54 @@ def _to_fake(exp, base, rep):
         lt["id"] = lt["id"].replace(base, rep["fake_id"])
 
 
+def _find_experience(o, eid):
+    """在整份排版裡找 experienceId == eid 的卡片資料（列表裡的那種）。"""
+    if isinstance(o, dict):
+        if o.get("experienceId") == eid and "title" in o:
+            return o
+        for v in o.values():
+            r = _find_experience(v, eid)
+            if r is not None:
+                return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _find_experience(v, eid)
+            if r is not None:
+                return r
+    return None
+
+
+def _top_from_other(top, src, base, rep):
+    """大卡片輪到別家：用範本（Hive）的列表卡片當底，圖片 / 描述欄位沿用原大卡片的格式，再改成你的。"""
+    new = copy.deepcopy(src)
+    for k in ("backgroundImage", "logoImage", "description"):
+        if k in top:
+            new[k] = copy.deepcopy(top[k])
+    new["activities"] = []  # 別家的玩法清單不能留著
+    _to_fake(new, base, rep)
+    return new
+
+
 def patch_layout(data, reps):
-    """伺服器分頁：最上方 ExperienceFab 取代，列表裡新增一張。"""
+    """伺服器分頁：最上方 ExperienceFab 一律換成你的伺服器（不管輪到哪家），列表裡新增一張。"""
     n = 0
+    top_rep = next(iter(reps.items()), None)  # 大卡片只能放一個，用第一個設定
 
     def walk(o):
         nonlocal n
         if isinstance(o, dict):
             exp = o.get("experience")
-            if o.get("$type") == "ExperienceFab" and isinstance(exp, dict) and exp.get("experienceId") in reps:
-                base = exp["experienceId"]
-                _to_fake(exp, base, reps[base])
-                n += 1
+            if o.get("$type") == "ExperienceFab" and isinstance(exp, dict) and top_rep:
+                base, rep = top_rep
+                eid = exp.get("experienceId")
+                if eid == base:
+                    _to_fake(exp, base, rep)
+                    n += 1
+                elif eid != rep["fake_id"] and rep.get("replace_top", True):
+                    src = _find_experience(data, base)
+                    if src is not None:
+                        o["experience"] = _top_from_other(exp, src, base, rep)
+                        n += 1
             pe = o.get("pagedExperiences")
             exps = pe.get("experiences") if isinstance(pe, dict) else None
             if isinstance(exps, list):
